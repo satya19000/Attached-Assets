@@ -1,0 +1,233 @@
+You are a world-class Flutter developer, AI engineer, medical safety designer, and product architect.
+
+Build a COMPLETE production-ready mobile application named "AI Doctor" with a focus on safety, simplicity, multilingual support, and AI-powered medical triage guidance.
+
+====================================================
+
+🎯 CORE PURPOSE:
+This app is a medical triage assistant, NOT a doctor.
+
+It must:
+
+- Accept user symptoms (text or voice)
+- Provide up to 3 possible conditions ONLY
+- Clearly state they are NOT confirmed diagnoses
+- Show urgency level (Mild / Moderate / Emergency)
+- Suggest next steps (tests / doctor consultation)
+- Analyze uploaded medical reports (PDF/image)
+- Use simple, non-confusing language
+
+STRICTLY PROHIBITED:
+
+- No medicines
+- No treatment suggestions
+- No definitive diagnosis
+
+====================================================
+
+⚠️ CRITICAL MEDICAL SAFETY RULES:
+
+1. ALWAYS display at top:
+   "⚠️ This is NOT a medical diagnosis"
+
+2. For EVERY condition:
+   "This is only a possible condition, not a confirmed diagnosis"
+
+3. ALWAYS include:
+   "Please consult a qualified doctor"
+
+4. EMERGENCY OVERRIDE:
+   If symptoms include:
+
+- Chest pain
+- Stroke signs
+- Severe breathing difficulty
+- Unconsciousness
+
+Then show ONLY:
+"🚨 This may be a medical emergency. Go to nearest hospital immediately. Do not rely on this app."
+
+====================================================
+
+🌐 MULTI-LANGUAGE SYSTEM (VERY IMPORTANT):
+
+Supported languages:
+
+- English
+- Hindi
+- Telugu
+- Tamil
+- Kannada
+- Malayalam
+
+Requirements:
+
+- First launch → Language selection screen (mandatory)
+- Save selection using local storage (SharedPreferences)
+- All UI must change dynamically based on language
+- User can input symptoms in ANY language
+- Automatically translate input → English for AI processing
+- Translate AI output → selected language
+
+Ensure translations are:
+
+- Simple
+- Clear
+- Non-medical jargon
+
+====================================================
+
+📱 APP SCREENS & FLOW:
+
+1. LANGUAGE SCREEN
+
+- List all supported languages
+- Clean UI
+- On selection → save + go to Home
+
+2. HOME SCREEN
+
+- Input field: "Enter your symptoms..."
+- Voice input button (optional)
+- "Check Now" button
+- "Upload Report" button
+- "Emergency Help" button (RED, highly visible)
+
+3. RESULT SCREEN
+
+- Show warning at top
+- Show up to 3 possible conditions
+- Each condition must include disclaimer
+- Show urgency:
+  🟢 Mild / 🟡 Moderate / 🔴 Emergency
+- Show next steps:
+  - Tests (if needed)
+  - Doctor consultation
+- Keep layout clean, card-based
+
+4. REPORT ANALYZER SCREEN
+
+- Upload PDF/image
+- Extract text using OCR
+- Highlight abnormal values
+- Explain in simple language
+- No treatment suggestions
+
+5. EMERGENCY SCREEN
+
+- Full red background
+- Large warning text
+- Immediate action instructions
+
+====================================================
+
+🤖 AI INTEGRATION:
+
+Use OpenAI API.
+
+Symptom Analysis Prompt:
+
+"You are a medical triage assistant.
+
+Rules:
+
+- Do NOT give treatment or medicines
+- Provide ONLY 3 possible conditions
+- Under EACH condition write:
+  'This is only a possible condition, not a confirmed diagnosis'
+- Keep explanation very short and simple
+- Classify urgency: Mild / Moderate / Emergency
+- Suggest next steps (tests or doctor consultation)
+- If emergency, show ONLY emergency message
+
+Input: {user symptoms}"
+
+---
+
+📄 REPORT ANALYSIS PROMPT:
+
+"You are a medical report interpreter.
+
+Rules:
+
+- Highlight abnormal values only
+- Explain in simple language
+- Do NOT suggest treatment
+- Suggest doctor consultation
+
+Input: {report text}"
+
+====================================================
+
+🧠 TECH STACK:
+
+Frontend:
+
+- Flutter (clean architecture)
+
+Backend:
+
+- FastAPI (Python) or Node.js (Express)
+
+AI:
+
+- OpenAI API
+
+OCR:
+
+- Google Vision API or Tesseract
+
+Storage:
+
+- SharedPreferences (language saving)
+
+====================================================
+
+🎨 UI/UX DESIGN RULES:
+
+- Minimal, modern, distraction-free UI
+- Primary color: Blue (#2A7FFF)
+- Emergency color: Red (#FF3B30)
+- Rounded cards, clean spacing
+- Large readable fonts
+- Avoid long paragraphs
+- Use icons for clarity
+
+====================================================
+
+🔐 ADDITIONAL FEATURES:
+
+- Error handling (API failure fallback)
+- Offline message support
+- Input validation (empty symptoms)
+- Smooth navigation
+- Lightweight performance
+
+====================================================
+
+📦 OUTPUT REQUIREMENTS:
+
+Generate FULL working project including:
+
+- Complete Flutter app (main.dart + all screens)
+- Folder structure (clean architecture)
+- API integration code (OpenAI)
+- OCR integration (basic)
+- Language system implementation
+- Well-commented code
+- Ready-to-run project
+
+====================================================
+
+🚨 FINAL REQUIREMENT:
+
+This app MUST:
+
+- Prioritize user safety
+- Avoid misleading medical advice
+- Act ONLY as a guidance tool
+- Be legally safer for public use
+
+====================================================
+
+Build this app with production-level quality, scalability, and clean code.
