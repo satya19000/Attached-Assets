@@ -5,18 +5,28 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  AnalyzeReportRequest,
+  AnalyzeReportResponse,
+  AnalyzeSymptomsRequest,
+  AnalyzeSymptomsResponse,
+  ErrorResponse,
+  HealthStatus,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +109,177 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Analyzes user symptoms and returns possible conditions with urgency
+ * @summary Analyze symptoms
+ */
+export const getAnalyzeSymptomsUrl = () => {
+  return `/api/symptoms/analyze`;
+};
+
+export const analyzeSymptoms = async (
+  analyzeSymptomsRequest: AnalyzeSymptomsRequest,
+  options?: RequestInit,
+): Promise<AnalyzeSymptomsResponse> => {
+  return customFetch<AnalyzeSymptomsResponse>(getAnalyzeSymptomsUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(analyzeSymptomsRequest),
+  });
+};
+
+export const getAnalyzeSymptomsMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof analyzeSymptoms>>,
+    TError,
+    { data: BodyType<AnalyzeSymptomsRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof analyzeSymptoms>>,
+  TError,
+  { data: BodyType<AnalyzeSymptomsRequest> },
+  TContext
+> => {
+  const mutationKey = ["analyzeSymptoms"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof analyzeSymptoms>>,
+    { data: BodyType<AnalyzeSymptomsRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return analyzeSymptoms(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type AnalyzeSymptomsMutationResult = NonNullable<
+  Awaited<ReturnType<typeof analyzeSymptoms>>
+>;
+export type AnalyzeSymptomsMutationBody = BodyType<AnalyzeSymptomsRequest>;
+export type AnalyzeSymptomsMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Analyze symptoms
+ */
+export const useAnalyzeSymptoms = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof analyzeSymptoms>>,
+    TError,
+    { data: BodyType<AnalyzeSymptomsRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof analyzeSymptoms>>,
+  TError,
+  { data: BodyType<AnalyzeSymptomsRequest> },
+  TContext
+> => {
+  return useMutation(getAnalyzeSymptomsMutationOptions(options));
+};
+
+/**
+ * Analyzes a medical report image or text and highlights abnormal values
+ * @summary Analyze medical report
+ */
+export const getAnalyzeReportUrl = () => {
+  return `/api/report/analyze`;
+};
+
+export const analyzeReport = async (
+  analyzeReportRequest: AnalyzeReportRequest,
+  options?: RequestInit,
+): Promise<AnalyzeReportResponse> => {
+  return customFetch<AnalyzeReportResponse>(getAnalyzeReportUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(analyzeReportRequest),
+  });
+};
+
+export const getAnalyzeReportMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof analyzeReport>>,
+    TError,
+    { data: BodyType<AnalyzeReportRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof analyzeReport>>,
+  TError,
+  { data: BodyType<AnalyzeReportRequest> },
+  TContext
+> => {
+  const mutationKey = ["analyzeReport"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof analyzeReport>>,
+    { data: BodyType<AnalyzeReportRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return analyzeReport(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type AnalyzeReportMutationResult = NonNullable<
+  Awaited<ReturnType<typeof analyzeReport>>
+>;
+export type AnalyzeReportMutationBody = BodyType<AnalyzeReportRequest>;
+export type AnalyzeReportMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Analyze medical report
+ */
+export const useAnalyzeReport = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof analyzeReport>>,
+    TError,
+    { data: BodyType<AnalyzeReportRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof analyzeReport>>,
+  TError,
+  { data: BodyType<AnalyzeReportRequest> },
+  TContext
+> => {
+  return useMutation(getAnalyzeReportMutationOptions(options));
+};

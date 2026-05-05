@@ -14,3 +14,64 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Analyzes user symptoms and returns possible conditions with urgency
+ * @summary Analyze symptoms
+ */
+export const analyzeSymptomsBodyLanguageDefault = `English`;
+
+export const AnalyzeSymptomsBody = zod.object({
+  symptoms: zod.string().describe("User-described symptoms in any language"),
+  language: zod
+    .string()
+    .default(analyzeSymptomsBodyLanguageDefault)
+    .describe("Target language for the response"),
+});
+
+export const AnalyzeSymptomsResponse = zod.object({
+  isEmergency: zod.boolean(),
+  conditions: zod
+    .array(
+      zod.object({
+        name: zod.string(),
+        description: zod.string(),
+        disclaimer: zod.string(),
+      }),
+    )
+    .optional(),
+  urgency: zod.enum(["Mild", "Moderate", "Emergency"]).optional(),
+  nextSteps: zod.array(zod.string()).optional(),
+  consultDoctor: zod.string().optional(),
+  emergencyMessage: zod.string().optional(),
+});
+
+/**
+ * Analyzes a medical report image or text and highlights abnormal values
+ * @summary Analyze medical report
+ */
+export const analyzeReportBodyLanguageDefault = `English`;
+
+export const AnalyzeReportBody = zod.object({
+  reportText: zod
+    .string()
+    .optional()
+    .describe("Extracted text from the report"),
+  imageBase64: zod
+    .string()
+    .optional()
+    .describe("Base64-encoded image of the report"),
+  language: zod.string().default(analyzeReportBodyLanguageDefault),
+});
+
+export const AnalyzeReportResponse = zod.object({
+  summary: zod.string(),
+  abnormalValues: zod.array(
+    zod.object({
+      name: zod.string(),
+      value: zod.string(),
+      explanation: zod.string(),
+    }),
+  ),
+  recommendation: zod.string(),
+});

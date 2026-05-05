@@ -8,3 +8,58 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface AnalyzeSymptomsRequest {
+  /** User-described symptoms in any language */
+  symptoms: string;
+  /** Target language for the response */
+  language?: string;
+}
+
+export interface MedicalCondition {
+  name: string;
+  description: string;
+  disclaimer: string;
+}
+
+export type AnalyzeSymptomsResponseUrgency =
+  (typeof AnalyzeSymptomsResponseUrgency)[keyof typeof AnalyzeSymptomsResponseUrgency];
+
+export const AnalyzeSymptomsResponseUrgency = {
+  Mild: "Mild",
+  Moderate: "Moderate",
+  Emergency: "Emergency",
+} as const;
+
+export interface AnalyzeSymptomsResponse {
+  isEmergency: boolean;
+  conditions?: MedicalCondition[];
+  urgency?: AnalyzeSymptomsResponseUrgency;
+  nextSteps?: string[];
+  consultDoctor?: string;
+  emergencyMessage?: string;
+}
+
+export interface AnalyzeReportRequest {
+  /** Extracted text from the report */
+  reportText?: string;
+  /** Base64-encoded image of the report */
+  imageBase64?: string;
+  language?: string;
+}
+
+export interface AbnormalValue {
+  name: string;
+  value: string;
+  explanation: string;
+}
+
+export interface AnalyzeReportResponse {
+  summary: string;
+  abnormalValues: AbnormalValue[];
+  recommendation: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

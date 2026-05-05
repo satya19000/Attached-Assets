@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: medical
+    description: Medical triage operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,68 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /symptoms/analyze:
+    post:
+      operationId: analyzeSymptoms
+      tags: [medical]
+      summary: Analyze symptoms
+      description: Analyzes user symptoms and returns possible conditions with urgency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeSymptomsRequest"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyzeSymptomsResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /report/analyze:
+    post:
+      operationId: analyzeReport
+      tags: [medical]
+      summary: Analyze medical report
+      description: Analyzes a medical report image or text and highlights abnormal values
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeReportRequest"
+      responses:
+        "200":
+          description: Report analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyzeReportResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +97,97 @@ components:
           type: string
       required:
         - status
-
+    AnalyzeSymptomsRequest:
+      type: object
+      properties:
+        symptoms:
+          type: string
+          description: User-described symptoms in any language
+        language:
+          type: string
+          description: Target language for the response
+          default: English
+      required:
+        - symptoms
+    MedicalCondition:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        disclaimer:
+          type: string
+      required:
+        - name
+        - description
+        - disclaimer
+    AnalyzeSymptomsResponse:
+      type: object
+      properties:
+        isEmergency:
+          type: boolean
+        conditions:
+          type: array
+          items:
+            $ref: "#/components/schemas/MedicalCondition"
+        urgency:
+          type: string
+          enum: [Mild, Moderate, Emergency]
+        nextSteps:
+          type: array
+          items:
+            type: string
+        consultDoctor:
+          type: string
+        emergencyMessage:
+          type: string
+      required:
+        - isEmergency
+    AnalyzeReportRequest:
+      type: object
+      properties:
+        reportText:
+          type: string
+          description: Extracted text from the report
+        imageBase64:
+          type: string
+          description: Base64-encoded image of the report
+        language:
+          type: string
+          default: English
+    AbnormalValue:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+        explanation:
+          type: string
+      required:
+        - name
+        - value
+        - explanation
+    AnalyzeReportResponse:
+      type: object
+      properties:
+        summary:
+          type: string
+        abnormalValues:
+          type: array
+          items:
+            $ref: "#/components/schemas/AbnormalValue"
+        recommendation:
+          type: string
+      required:
+        - summary
+        - abnormalValues
+        - recommendation
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

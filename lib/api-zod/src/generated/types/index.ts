@@ -6,4 +6,12 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./abnormalValue";
+export * from "./analyzeReportRequest";
+export * from "./analyzeReportResponse";
+export * from "./analyzeSymptomsRequest";
+export * from "./analyzeSymptomsResponse";
+export * from "./analyzeSymptomsResponseUrgency";
+export * from "./errorResponse";
 export * from "./healthStatus";
+export * from "./medicalCondition";
